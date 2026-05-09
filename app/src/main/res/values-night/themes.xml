@@ -1,0 +1,16 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.SiTangkulak" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#1B5E20</item>
+        <item name="android:statusBarColor">#1B5E20</item>
+        <!-- Mencegah sistem Android 10 mengubah warna desain menjadi abu-abu secara paksa -->
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+        <item name="android:windowBackground">#FBFBFB</item>
+    </style>
+
+    <style name="Theme.SiTangkulak" parent="Base.Theme.SiTangkulak" />
+
+    <style name="Theme.SiTangkulak.NoActionBar.Splash" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

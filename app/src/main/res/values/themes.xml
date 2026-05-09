@@ -1,0 +1,42 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme -->
+    <!-- Menggunakan .Light agar default tampilan tetap terang -->
+    <style name="Base.Theme.SiTangkulak" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Warna Hijau Utama Si Tangkulak -->
+        <item name="colorPrimary">#1B5E20</item>
+        <item name="colorPrimaryVariant">#003300</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+
+        <!-- Status Bar Hijau Pekat -->
+        <item name="android:statusBarColor">#1B5E20</item>
+
+        <!-- SOLUSI UNTUK ANDROID 10: Mencegah sistem memaksa Dark Mode (Abu-abu) -->
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+
+        <!-- Memastikan Background Jendela tetap putih bersih -->
+        <item name="android:windowBackground">#FBFBFB</item>
+    </style>
+
+    <!-- Theme yang digunakan di AndroidManifest.xml -->
+    <style name="Theme.SiTangkulak" parent="Base.Theme.SiTangkulak" />
+
+    <!-- Style khusus untuk Splash Screen -->
+    <style name="Theme.SiTangkulak.NoActionBar.Splash" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+
+        <!-- Pengaturan Splash API untuk versi Android yang lebih baru -->
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">@android:color/transparent</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">#FFFFFF</item>
+    </style>
+
+    <!-- Gaya Khusus untuk Dialog (QRIS, dsb) agar background-nya transparan/rounded -->
+    <style name="CustomDialog" parent="Theme.MaterialComponents.Light.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowFrame">@null</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+    </style>
+</resources>
