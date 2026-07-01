@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6F8">
+
+    <!-- ================= HEADER HIJAU ================= -->
+    <RelativeLayout
+        android:id="@+id/headerManage"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:layout_alignParentTop="true"
+        android:background="#1B5E20"
+        android:paddingHorizontal="16dp"
+        android:elevation="4dp">
+
+        <!-- Tombol Kembali (Back) -->
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="4dp"
+            android:src="@android:drawable/ic_menu_revert"
+            app:tint="#FFFFFF" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="Kelola Produk"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+    <!-- ================= DAFTAR PRODUK (RECYCLER VIEW) ================= -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvManageProducts"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/headerManage"
+        android:clipToPadding="false"
+        android:padding="12dp" />
+
+    <!-- ================= TAMPILAN JIKA PRODUK KOSONG (EMPTY STATE) ================= -->
+    <!-- Catatan: Di file Kotlin, atur visibility layout ini jadi VISIBLE jika data dari database kosong -->
+    <LinearLayout
+        android:id="@+id/layoutEmptyProduct"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:src="@drawable/logo_tangkulak"
+            app:tint="#BDBDBD"/> <!-- Ikon abu-abu penanda kosong -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Belum Ada Produk"
+            android:textColor="#757575"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="280dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Anda belum memasok sayuran apapun. Silakan tambah produk melalui menu Pasok Sayur."
+            android:textAlignment="center"
+            android:textColor="#9E9E9E"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+</RelativeLayout>

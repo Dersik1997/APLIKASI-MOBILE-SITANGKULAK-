@@ -1,66 +1,56 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
-    id("com.google.gms.google-services")
 }
 
 android {
     namespace = "com.example.sitangkulak"
-    compileSdk = 34 // Versi stabil untuk Android 10
+    compileSdk = 34
 
     defaultConfig {
         applicationId = "com.example.sitangkulak"
-        minSdk = 24 // Mendukung Android 10 (API 29) kamu
+        minSdk = 24
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
-
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
     }
-
-    // Baris ini aman selama plugin Kotlin di level project sudah benar
     kotlinOptions {
-        jvmTarget = "11"
-    }
-
-    packaging {
-        resources {
-            excludes += "/META-INF/{AL2.0,LGPL2.1}"
-        }
-    }
-}
-
-// Memaksa library Firebase agar tidak bentrok saat pengecekan metadata
-configurations.all {
-    resolutionStrategy {
-        force("com.google.firebase:firebase-common:21.0.0")
+        jvmTarget = "1.8"
     }
 }
 
 dependencies {
-    // Firebase Setup
-    implementation(platform("com.google.firebase:firebase-bom:33.0.0"))
-    implementation("com.google.firebase:firebase-database-ktx")
-    implementation("com.google.firebase:firebase-storage-ktx")
-    implementation("com.google.firebase:firebase-analytics-ktx")
-
-    // Library Android Utama secara manual
+    // Library Bawaan Android
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.11.0")
-    implementation("androidx.activity:activity-ktx:1.8.2")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+
+    // Library Database & UI pendukung
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+    implementation("androidx.cardview:cardview:1.0.0")
+
+    // =============================================================
+    // INI LIBRARY GLIDE YANG WAJIB DIKASIH BROW (PENYELAMAT ERROR)
+    // =============================================================
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+    annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
 
     // Testing
     testImplementation("junit:junit:4.13.2")

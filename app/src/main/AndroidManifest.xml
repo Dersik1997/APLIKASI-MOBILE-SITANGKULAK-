@@ -2,7 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Izin untuk mengakses galeri gambar -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
@@ -16,29 +15,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SiTangkulak">
 
-        <!-- Activity untuk Keranjang Belanja (DITAMBAHKAN) -->
-        <activity
-            android:name=".CartActivity"
-            android:exported="false" />
-
-        <!-- Activity untuk Form Pasok Sayur -->
-        <activity
-            android:name=".AddProductActivity"
-            android:exported="false" />
-
-        <!-- Activity untuk Daftar Pesanan Masuk -->
-        <activity
-            android:name=".OrderListActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".DashboardAdminActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".LoginActivity"
-            android:exported="false" />
-
         <activity
             android:name=".SplashActivity"
             android:exported="true"
@@ -50,8 +26,56 @@
         </activity>
 
         <activity
-            android:name=".MainActivity"
+            android:name=".LoginActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".buyer.MainActivity"
             android:exported="true" />
+        <activity
+            android:name=".buyer.CartActivity"
+            android:exported="false" />
+        <activity
+            android:name=".buyer.CheckoutActivity"
+            android:exported="false" />
+        <activity
+            android:name=".buyer.BuyerOrdersActivity"
+            android:exported="false" />
+        <activity
+            android:name=".buyer.OrderStatusActivity"
+            android:exported="false" />
+        <activity
+            android:name=".buyer.DetailProductActivity"
+            android:exported="false" />
+        <activity
+            android:name=".buyer.ProfileActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".admin.DashboardAdminActivity"
+            android:exported="false" />
+        <activity
+            android:name=".admin.AddProductActivity"
+            android:exported="false" />
+        <activity
+            android:name=".admin.ManageProductsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".admin.OrderListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".admin.OrderDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".admin.OrderArchiveActivity"
+            android:exported="false" />
+        <activity
+            android:name=".admin.ReportOmzetActivity"
+            android:exported="false" />
+        <activity
+            android:name=".admin.ProfileAdminActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
